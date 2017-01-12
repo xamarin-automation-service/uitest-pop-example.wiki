@@ -1,9 +1,9 @@
-## POP
+### Page Object Pattern
 
 * [[Implementation|POP Implementation]]
 * [[Rules|POP Rules]]
 * [[Tricks|POP Tricks]]
 
-## General
+### General Testing
 
-* [[Testing Suggestions|General Testing Suggestions]]
+* [[Suggestions|General Testing Suggestions]]
