@@ -1,8 +1,8 @@
 ### Page Object Pattern
 
 * [[Implementation|POP Implementation]]
-* [[Main Rules|POP Rules]]
-* [[Helpful Tricks|POP Tricks]]
+* [[Rules|POP Rules]]
+* [[Tricks|POP Tricks]]
 
 ### Beyond POP
 
