@@ -1,3 +1,5 @@
+These suggestions aren't specific to the page object pattern and are useful no matter how you chose to architect your tests.
+
 ## Make each test self contained
 
 Every test in your test suite should be able to run on its own without depending on any other tests to successfully run beforehand. Every test should start with a clean slate, as if the app was just installed on the phone.
