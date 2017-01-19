@@ -2,6 +2,8 @@ This guide will walk you through setting up your project for cross-platform test
 
 1. Create a new test project or open up your existing one
 
+1. Make sure the Xamarin.UITest NuGet package us fully up to date and the NUnit NuGet package is on version 2.6.4
+
 1. Install the [Xamarin.UITest.POP NuGet package](https://www.nuget.org/packages/Xamarin.UITest.POP), which will add all the necessary files to your project
 
     Alternatively, you can manually add the following files to your project (making sure to change the namespaces to match your own):
@@ -43,7 +45,7 @@ This guide will walk you through setting up your project for cross-platform test
         .StartApp();
     ```
 
-1. Create a folder for your test classes and a folder for your page classes. This will help keep things organized
+1. Create a folder for your test classes and a folder for your page classes to help keep things organized
 
 1. Create a page object classes that inherit from `BasePage` for each page in your app
 
