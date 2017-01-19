@@ -6,6 +6,10 @@ There are four main rules that we follow to keep our test suites consistent and 
 
 If you navigate away from a page or if a modal view covers the page so that you can no longer interact with the page underneath, then it should be considered a new page and you should define a new page class in your test code.
 
+The following diagram illustrates what this should look like. Your test method calls into various pages that communicate with the corresponding pages in your app via Xamarin.UITest. Notice that each page in the test suite maps to a single page in the app.
+
+![Page object pattern diagram](images/uitest_pop.png)
+
 ## 2. Page representations know about all the elements on that page
 
 **Page classes save queries for all the elements on the page as fields at the top of the file.**
@@ -67,9 +71,11 @@ The benefit of the fluent interface is that you don't need to save the page to a
 
 ## 4. Test methods consist only of calls to page methods
 
-**There should be no "procedural" code in test methods, only in page methods.**
+**There should be no calls to Xamarin.UITest in test methods, only in page methods.**
 
-Don't use `app.` in `[Test]` methods, that is the pages' job. Tests should only instantiate new pages and make calls to those pages:
+Take another look at the above [[diagram|POP-Rules#1-each-page-in-the-app-is-a-class-in-your-test-code]] and notice that only the the page representations ever interact with pages in the app via Xamarin.UITest. The test method never calls into UITest directly.
+
+Don't use `app.` in `[Test]` methods. That is the pages' job. Tests should only instantiate new pages and make calls to those pages like so:
 
 ```csharp
 [Test]
