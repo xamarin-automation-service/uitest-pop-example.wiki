@@ -1,15 +1,52 @@
-This guide will walk you through setting up your project for cross-platform tests using the page object pattern; with minor edits you can also use this pattern for single platform tests.
+This guide will walk you through setting up your project for cross-platform tests using the page object pattern. With minor edits you can also use this pattern for single platform tests.
 
-1. Grab this template for the [`BasePage`](https://gist.github.com/MatisseHack/001410e9c36074fbe820) class and add the file to your project. Make sure to edit the namespace to match your project.
+1. Create a new test project or open up your existing one
 
-1. Edit your [`AppInitializer`](CrossPlatform/AppInitializer.cs) class so that it saves a static instance of the initialized app before returning it from the `StartApp(platform)` method.
+1. Install the [Xamarin.UITest.POP NuGet package](https://www.nuget.org/packages/Xamarin.UITest.POP), which will add all the necessary files to your project
 
-1. Add an abstract class called [`AbstractSetup`](CrossPlatform/AbstractSetup.cs) to your project for all your test classes to inherit from. Add the `[TestFixture(platform)]` attributes to that class as well as the `[Setup]` method that initializes the app.
+    Alternatively, you can manually add the following files to your project (making sure to change the namespaces to match your own):
+    * [AppManager.cs](https://github.com/xamarin-automation-service/uitest-pop-example/blob/master/Xamarin.UITest.POPSample/AppManager.cs)
+    * [BaseTestFixture.cs](https://github.com/xamarin-automation-service/uitest-pop-example/blob/master/Xamarin.UITest.POPSample/BaseTestFixture.cs)
+    * [BasePage.cs](https://github.com/xamarin-automation-service/uitest-pop-example/blob/master/Xamarin.UITest.POPSample/BasePage.cs)
+    * [Trait.cs](https://github.com/xamarin-automation-service/uitest-pop-example/blob/master/Xamarin.UITest.POPSample/Trait.cs)
 
-1. Create a folder for your test classes and a folder for your page classes. This will help keep things organized.
+1. Remove AppInitializer.cs (if it exists)
 
-1. Create a first page that inherits from `BasePage` and pass a trait into the base constructor.
+1. Edit `AppManager.StartApp` so that the calls to `ConfigureApp` point to the appropriate app binaries
 
-1. Create a new test class that inherits from `AbstractSetup` and create a test method that calls your newly created page. Note: you will need to pass in a `Platform` object to the base class in the test classes.
+    _If your test project is in the same solution as your application project(s), you can skip this step since the IDE will provide the binary location information to UITest directly_
 
-You should now have the basic setup complete and can start implementing more pages and tests.
+    For Android:
+
+    ```csharp
+    app = ConfigureApp
+        .Android
+        .ApkFile("relative/path/to/binary.apk")
+        .StartApp();
+    ```
+
+    For iOS simulators:
+
+    ```csharp
+    app = ConfigureApp
+        .iOS
+        .AppBundle("relative/path/to/binary.app")
+        .StartApp();
+    ```
+
+    For iOS devices:
+
+    ```csharp
+    app = ConfigureApp
+        .iOS
+        .InstalledApp("com.company.bundleid")
+        .StartApp();
+    ```
+
+1. Create a folder for your test classes and a folder for your page classes. This will help keep things organized
+
+1. Create a page object classes that inherit from `BasePage` for each page in your app
+
+1. Make sure that your test fixture classes inherit from `BaseTestFixture`
+
+1. From your tests, call methods on the page objects to automate your app
