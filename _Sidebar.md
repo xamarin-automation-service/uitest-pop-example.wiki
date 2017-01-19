@@ -1,5 +1,6 @@
 ### Page Object Pattern
 
+* [[Home|Home]]
 * [[Implementation|POP Implementation]]
 * [[Rules|POP Rules]]
 * [[Tricks|POP Tricks]]
