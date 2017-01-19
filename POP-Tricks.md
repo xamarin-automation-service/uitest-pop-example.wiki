@@ -11,7 +11,7 @@ public void SelectListItem(string itemText)
 }
 ```
 
-This is **not** correct. We should never define queries inside a method. They should all be saved as fields at the top of the class ([[rule #2|POP Rules]]).
+This is **not** correct. We should never define queries inside a method. They should all be saved as fields at the top of the class (as explained in [[rule #2|POP-Rules#2-page-representations-know-about-all-the-elements-on-that-page]]).
 
 However, we also don't want to define a separate query for every single list item because there may be quite a few of them and they will only differ in their text values.
 
