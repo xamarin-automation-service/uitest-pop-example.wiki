@@ -2,7 +2,7 @@ This guide will walk you through setting up your project for cross-platform test
 
 1. Create a new test project or open up your existing one
 
-1. Make sure the Xamarin.UITest NuGet package us fully up to date and the NUnit NuGet package is on version 2.6.4
+1. Make sure the Xamarin.UITest NuGet package is fully up to date and the NUnit NuGet package is on version 2.6.4
 
 1. Install the [Xamarin.UITest.POP NuGet package](https://www.nuget.org/packages/Xamarin.UITest.POP), which will add all the necessary files to your project
 
