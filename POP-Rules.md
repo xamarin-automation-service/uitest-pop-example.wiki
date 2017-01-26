@@ -8,7 +8,7 @@ If you navigate away from a page or if a modal view covers the page so that you 
 
 The following diagram illustrates what this should look like. Your test method calls into various pages that communicate with the corresponding pages in your app via Xamarin.UITest. Notice that each page in the test suite maps to a single page in the app.
 
-![Page object pattern diagram](images/uitest_pop.png)
+![Page object pattern diagram](images/pop-architecture.png)
 
 ## 2. Page representations know about all the elements on that page
 
