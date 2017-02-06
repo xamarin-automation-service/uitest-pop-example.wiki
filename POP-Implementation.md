@@ -10,7 +10,7 @@ This guide will walk you through setting up your project for cross-platform test
     * [AppManager.cs](https://github.com/xamarin-automation-service/uitest-pop-example/blob/master/Xamarin.UITest.POPSample/AppManager.cs)
     * [BaseTestFixture.cs](https://github.com/xamarin-automation-service/uitest-pop-example/blob/master/Xamarin.UITest.POPSample/BaseTestFixture.cs)
     * [BasePage.cs](https://github.com/xamarin-automation-service/uitest-pop-example/blob/master/Xamarin.UITest.POPSample/BasePage.cs)
-    * [Trait.cs](https://github.com/xamarin-automation-service/uitest-pop-example/blob/master/Xamarin.UITest.POPSample/Trait.cs)
+    * [PlatformQuery.cs](https://github.com/xamarin-automation-service/uitest-pop-example/blob/master/Xamarin.UITest.POPSample/PlatformQuery.cs)
 
 1. Remove AppInitializer.cs (if it exists)
 
@@ -47,8 +47,37 @@ This guide will walk you through setting up your project for cross-platform test
 
 1. Create a folder for your test classes and a folder for your page classes to help keep things organized
 
-1. Create a page object classes that inherit from `BasePage` for each page in your app
+1. Create a page object classes that inherits from `BasePage` for each page in your app
 
-1. Make sure that your test fixture classes inherit from `BaseTestFixture`
+1. Make sure that your test fixture classes inherit from `BaseTestFixture`. Your test fixtures should look like this:
 
-1. From your tests, call methods on the page objects to automate your app
+    ```csharp
+    public class Tests : BaseTestFixture
+    {
+        public Tests(Platform platform)
+            : base(platform)
+        {
+        }
+
+        [Test]
+        public void AppLaunches()
+        {
+            app.Screenshot("First screen.");
+        }
+    }
+    ```
+
+1. Now, from your tests, call methods on the page objects to automate your app. For example:
+
+
+    ```csharp
+    [Test]
+    public void LogInTest()
+    {
+        new LogInPage()
+            .EnterCredentials("username", "password")
+            .ConfirmLogIn();
+
+        new HomePage();
+    }
+    ```
