@@ -23,7 +23,7 @@ This guide will walk you through setting up your project for cross-platform test
     ```csharp
     app = ConfigureApp
         .Android
-        .ApkFile("relative/path/to/binary.apk")
+        .ApkFile("path/to/file.apk")
         .StartApp();
     ```
 
@@ -32,7 +32,7 @@ This guide will walk you through setting up your project for cross-platform test
     ```csharp
     app = ConfigureApp
         .iOS
-        .AppBundle("relative/path/to/binary.app")
+        .AppBundle("path/to/file.app")
         .StartApp();
     ```
 
