@@ -1,6 +1,6 @@
 ## Common functionality between pages
 
-You will often have certain actions that are performed on many pages in your app. For example, you might have a tab bar, search bar, button, or other element that you want to interact with on many pages in your app. You don't want to have separate logic in every page object to interact with these elements so you should define methods in such a way that they are accessible from any page.
+You will often have certain actions that are performed on many pages in your app. For example, you might have a tab bar, search bar, button, or other element that you want to interact with from any page in your app. You don't want to have separate logic in every page object to interact with these elements so you should define methods in such a way that they are accessible from any page.
 
 The simplest way to achieve this reuse is to add common methods to the `BasePage`. This class already has a lot of unrelated code though so we recommend that you subclass `BasePage` and add your common, app specific logic there. It would look something like this:
 
@@ -65,7 +65,7 @@ protected void LogIn()
 }
 ```
 
-If you have certain tests that you don't need to log in for, you can put them in a separate class from your other tests that overrides `BeforeEachTest` (just make sure to always call `AppManager.StartApp()` at the beginning of `BeforeEachTest`).
+If you have certain tests that you don't need to log in for, you can put them in a separate class from your other tests that overrides `BeforeEachTest` (just make sure to always call `AppManager.StartApp()` at the beginning of `BeforeEachTest` if you override the default implementation).
 
 ```csharp
 public class PreLogInTests : BaseTestFixture
