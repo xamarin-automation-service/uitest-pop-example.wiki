@@ -9,7 +9,7 @@ public abstract class MyAppBasePage : BasePage
 {
     readonly Func<AppQuery, AppQuery> menuButton;
 
-    public MyAppBasePage()
+    protected MyAppBasePage()
     {
         menuButton = x => x.Id("menu_icon");
     }
@@ -65,7 +65,7 @@ protected void LogIn()
 }
 ```
 
-If you have certain tests that you don't need to log in for, you can put them in a separate class from your other tests that overrides `BeforeEachTest` (just make sure to always call `AppManager.StartApp()` at the beginning of `BeforeEachTest` if you override the default implementation).
+If you have certain tests that you don't need to log in for, you can put them in a separate class that overrides `BeforeEachTest` (just make sure to always call `AppManager.StartApp()` at the beginning of `BeforeEachTest` if you override the default implementation).
 
 ```csharp
 public class PreLogInTests : BaseTestFixture
