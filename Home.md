@@ -22,6 +22,7 @@ Cross-platform test suites work best for apps where Android and iOS versions hav
 ### Further reading
 
 * [[Implementation|POP Implementation]]
+* [[Extension|POP Extension]]
 * [[Rules|POP Rules]]
 * [[Tricks|POP Tricks]]
 
