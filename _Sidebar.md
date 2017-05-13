@@ -2,6 +2,7 @@
 
 * [[Home|Home]]
 * [[Implementation|POP Implementation]]
+* [[Extension|POP Extension]]
 * [[Rules|POP Rules]]
 * [[Tricks|POP Tricks]]
 
