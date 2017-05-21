@@ -23,7 +23,7 @@ public class LogInPage : BasePage
 	readonly Func<AppQuery, AppQuery> PasswordField;
 	readonly Func<AppQuery, AppQuery> LogInButton;
 
-	protected override Trait Trait => new Trait
+	protected override PlatformQuery Trait => new PlatformQuery
     {
         Android = x => x.Id("log-in-image"),
         iOS = x => x.Id("sign-in-image")
