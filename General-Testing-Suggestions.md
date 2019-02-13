@@ -30,4 +30,4 @@ For example, it's better to have one test to log in, one test to search for an i
 
 * **Use assertions liberally (`WaitForElement`, `WaitForNoElement`, and `Assert`) -** We write tests to confirm app behavior, assertions are essential to confirming conditions. Best practice would be to have an assertion after every action.
 
-* **Take many screenshots -** In Test Cloud, screenshots are the best way to see every step of a test's execution and visually identify bugs. Best practice would be to take a screenshot following every assertion (i.e. take some action, make an assertion, take a screenshot).
+* **Take many screenshots -** In Visual Studio App Center, screenshots are the best way to see every step of a test's execution and visually identify bugs. Best practice would be to take a screenshot following every assertion (i.e. take some action, make an assertion, take a screenshot).
