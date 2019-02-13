@@ -49,7 +49,7 @@ public void SelectListItem(string itemText)
 
 ## Alias `Func<AppQuery, AppQuery>` with `Query`
 
-All the methods in UITest generally take in a lambda expression that specifies the element to interact with (we often refer to this as a "query"). For example, `app.Tap(x => x.Id("log-in-button"))` uses the lambda `x => x.Id("log-in-button")` to define what to tap on. All queries are expected to be of type type `Func<AppQuery, AppQuery>` and to define them you write:
+All the methods in UITest generally take in a lambda expression that specifies the element to interact with (we often refer to this as a "query"). For example, `app.Tap(x => x.Id("log-in-button"))` uses the lambda `x => x.Id("log-in-button")` to define what to tap on. All queries are expected to be of type `Func<AppQuery, AppQuery>` and to define them you write:
 
 ```csharp
 readonly Func<AppQuery, AppQuery> LogInButton;
